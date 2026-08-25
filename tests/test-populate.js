@@ -95,6 +95,78 @@ t.test('returns any errors thrown on passing not json type', ct => {
   try {
     dotenv.populate(process.env, '')
   } catch (e) {
+    ct.equal(e.message, 'OBJECT_REQUIRED: Please check the parsed argument being passed to populate')
+  }
+})
+
+t.test('throws OBJECT_REQUIRED naming processEnv when processEnv is not an object', ct => {
+  ct.plan(2)
+
+  try {
+    dotenv.populate('not an object', { test: 'foo' })
+    ct.fail('expected populate to throw for string processEnv')
+  } catch (e) {
+    ct.equal(e.code, 'OBJECT_REQUIRED')
     ct.equal(e.message, 'OBJECT_REQUIRED: Please check the processEnv argument being passed to populate')
+  }
+})
+
+t.test('throws OBJECT_REQUIRED naming processEnv when processEnv is null', ct => {
+  ct.plan(2)
+
+  try {
+    dotenv.populate(null, { test: 'foo' })
+    ct.fail('expected populate to throw for null processEnv')
+  } catch (e) {
+    ct.equal(e.code, 'OBJECT_REQUIRED')
+    ct.equal(e.message, 'OBJECT_REQUIRED: Please check the processEnv argument being passed to populate')
+  }
+})
+
+t.test('throws OBJECT_REQUIRED naming processEnv when processEnv is undefined', ct => {
+  ct.plan(2)
+
+  try {
+    dotenv.populate(undefined, { test: 'foo' })
+    ct.fail('expected populate to throw for undefined processEnv')
+  } catch (e) {
+    ct.equal(e.code, 'OBJECT_REQUIRED')
+    ct.equal(e.message, 'OBJECT_REQUIRED: Please check the processEnv argument being passed to populate')
+  }
+})
+
+t.test('throws OBJECT_REQUIRED naming parsed when parsed is null', ct => {
+  ct.plan(2)
+
+  try {
+    dotenv.populate({}, null)
+    ct.fail('expected populate to throw for null parsed')
+  } catch (e) {
+    ct.equal(e.code, 'OBJECT_REQUIRED')
+    ct.equal(e.message, 'OBJECT_REQUIRED: Please check the parsed argument being passed to populate')
+  }
+})
+
+t.test('throws OBJECT_REQUIRED naming parsed when parsed is undefined', ct => {
+  ct.plan(2)
+
+  try {
+    dotenv.populate({}, undefined)
+    ct.fail('expected populate to throw for undefined parsed')
+  } catch (e) {
+    ct.equal(e.code, 'OBJECT_REQUIRED')
+    ct.equal(e.message, 'OBJECT_REQUIRED: Please check the parsed argument being passed to populate')
+  }
+})
+
+t.test('throws OBJECT_REQUIRED naming parsed when parsed is a non-object type', ct => {
+  ct.plan(2)
+
+  try {
+    dotenv.populate({}, 'not an object')
+    ct.fail('expected populate to throw for string parsed')
+  } catch (e) {
+    ct.equal(e.code, 'OBJECT_REQUIRED')
+    ct.equal(e.message, 'OBJECT_REQUIRED: Please check the parsed argument being passed to populate')
   }
 })
